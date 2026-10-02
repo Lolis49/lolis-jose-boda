@@ -7,9 +7,16 @@ import { Gallery } from "./components/Gallery";
 import { EmbeddedMap } from "./components/Map";
 import { DressCodeIcon } from "./components/DressCodeIcon";
 import { AddToCalendar } from "./components/AddToCalendar";
+import { getExistingRSVP, saveRSVP } from "./functions/RSVP";
+import { DetailIcon, ProgramIcon } from "./components/Iconos";
 
 function getFolio() {
-  return new URLSearchParams(window.location.search).get("folio")?.trim().toUpperCase() ?? "";
+  return (
+    new URLSearchParams(window.location.search)
+      .get("folio")
+      ?.trim()
+      .toUpperCase() ?? ""
+  );
 }
 
 function formatNumber(value: number) {
@@ -86,56 +93,6 @@ function BotanicalSprig({ className = "" }: { className?: string }) {
   );
 }
 
-function DetailIcon({
-  type,
-}: {
-  type: "ceremony" | "reception" | "dress" | "gift" | "padrinos";
-}) {
-  const paths = {
-    ceremony: (
-      <>
-        <path d="M5 18h14M7 18V9l5-4 5 4v9M4 21h16M10 12h4M12 10v4" />
-      </>
-    ),
-    reception: (
-      <>
-        <path d="M4 7h16M6 7v4a6 6 0 0 0 12 0V7M12 17v4M8 21h8" />
-      </>
-    ),
-    dress: (
-      <>
-        <path d="m8 5 4 3 4-3 4 5-3 3v8H7v-8l-3-3 4-5Z" />
-        <path d="M12 8v13" />
-      </>
-    ),
-    gift: (
-      <>
-        <path d="M4 10h16v11H4zM3 7h18v3H3zM12 7v14M12 7C7 7 7 3 9 3c2 0 3 4 3 4Zm0 0c5 0 5-4 3-4-2 0-3 4-3 4Z" />
-      </>
-    ),
-    padrinos: (
-      <>
-        <path d="M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM5 21c0-4 3-7 7-7s7 3 7 7M4 6h2M18 6h2" />
-      </>
-    ),
-  };
-  return (
-    <span className="detail-icon">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.35"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {paths[type]}
-      </svg>
-    </span>
-  );
-}
-
-
 
 function LocationLink({ href }: { href: string }) {
   return (
@@ -149,60 +106,45 @@ function LocationLink({ href }: { href: string }) {
   );
 }
 
-function ProgramIcon({
-  type,
-}: {
-  type: "ceremony" | "reception" | "dinner" | "toast" | "dance";
-}) {
-  const icons = {
-    ceremony: (
-      <>
-        <path d="M8 21V10l4-5 4 5v11M4 21h16M6 12h12M12 5V2M10 16h4M12 14v4" />
-        <path d="M3 21h18" />
-      </>
-    ),
-    reception: (
-      <>
-        <circle cx="9" cy="12" r="5" />
-        <circle cx="15" cy="12" r="5" />
-        <path d="M9 7.8c1.6-2 4.4-2 6 0M7 4l2 2M17 4l-2 2" />
-      </>
-    ),
-    dinner: (
-      <>
-        <path d="M5 7h14l-1.2 11H6.2L5 7ZM3 7h18M9 4h6M12 4V2M9 12h6M12 9v6" />
-        <path d="M8 21h8" />
-      </>
-    ),
-    toast: (
-      <>
-        <path d="M6 4h5l-1 8-2 3-2-3-1-8ZM13 4h5l-1 8-2 3-2-3-1-8ZM8 15v6M16 15v6M5 21h6M13 21h6" />
-      </>
-    ),
-    dance: (
-      <>
-        <path d="M6 20c3-2 9-2 12 0M9 16c1-3 5-3 6 0M12 3v8M9 6l3-3 3 3M8 12l4-1 4 1M6 8l2 4M18 8l-2 4" />
-        <path d="M4 4l1 1M19 4l-1 1" />
-      </>
-    ),
-  };
-  return (
-    <span className="program-icon">
-      <svg
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.15"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      >
-        {icons[type]}
-      </svg>
-    </span>
-  );
-}
+
 
 function App() {
+  //SECCION DE RSVP
+  const [submitting, setSubmitting] = useState(false);
+  const [submitError, setSubmitError] = useState(false);
+  const [existingRSVP, setExistingRSVP] =
+    useState<Awaited<ReturnType<typeof getExistingRSVP>>>(null);
+  const [checkingRSVP, setCheckingRSVP] = useState(true);
+
+  const handleAttendance = async (value: "yes" | "no") => {
+    if (!guest) return;
+    setSubmitting(true);
+    setSubmitError(false);
+
+    // Revalida justo antes de guardar, por si confirmó en otra pestaña mientras tanto
+    const alreadyExists = await getExistingRSVP(folio);
+    if (alreadyExists) {
+      setExistingRSVP(alreadyExists);
+      setSubmitting(false);
+      return;
+    }
+
+    const result = await saveRSVP({
+      folio,
+      guestName: guest.name,
+      attendance: value,
+      adults: guest.adults,
+      children: guest.children,
+    });
+
+    setSubmitting(false);
+    if (result.success) {
+      setAttendance(value);
+    } else {
+      setSubmitError(true);
+    }
+  };
+
   const folio = getFolio();
   const guest = guests[folio];
   const folioInvalido = folio !== "" && !guest;
@@ -231,21 +173,16 @@ function App() {
     }
   };
 
-  // useEffect(() => {
-  //   const update = () => {
-  //     const target = new Date(wedding.dateISO).getTime();
-  //     const diff = Math.max(0, target - Date.now());
-  //     setCountdown({
-  //       days: Math.floor(diff / 86400000),
-  //       hours: Math.floor((diff / 3600000) % 24),
-  //       minutes: Math.floor((diff / 60000) % 60),
-  //       seconds: Math.floor((diff / 1000) % 60),
-  //     });
-  //   };
-  //   update();
-  //   const timer = window.setInterval(update, 1000);
-  //   return () => window.clearInterval(timer);
-  // }, []);
+  useEffect(() => {
+    if (!guest) {
+      setCheckingRSVP(false);
+      return;
+    }
+    getExistingRSVP(folio).then((result) => {
+      setExistingRSVP(result);
+      setCheckingRSVP(false);
+    });
+  }, [folio, guest]);
 
   return (
     <main>
@@ -289,8 +226,8 @@ function App() {
           </nav>
           {folioInvalido && (
             <div className="folio-banner">
-              No encontramos tu invitación.
-              Desliza hasta el final para más información, o contáctanos directamente.
+              No encontramos tu invitación. Desliza hasta el final para más
+              información, o contáctanos directamente.
             </div>
           )}
 
@@ -394,37 +331,44 @@ function App() {
 
             <Countdown targetDateISO={wedding.dateISO} />
             <div className="calendar-cta">
-                <AddToCalendar />
-              </div>
+              <AddToCalendar />
+            </div>
 
             <div className="events-grid">
               <Reveal delay={1}>
                 <article className="event-card">
                   <span className="event-number">01</span>
-                  <DetailIcon type="ceremony" />
-                  <p className="eyebrow">Ceremonia</p>
+                  <div className="event-icon-frame">
+                    <DetailIcon type="ceremony" />
+                  </div>
+                  <p className="eyebrow">Ceremonia Religiosa</p>
                   <h3>{wedding.ceremonyTime}</h3>
-                  <p>{wedding.venue}</p>
-                  <small>{wedding.city}</small>
-                  <EmbeddedMap
-                    src={wedding.ceremonyMapEmbedUrl}
-                    title="Ubicación de la ceremonia"
-                  />
+                  <div className="event-divider" aria-hidden="true">
+                    <BotanicalSprig className="event-divider-sprig" />
+                  </div>
+                  <p className="event-venue">{wedding.templo}</p>
+                  <small>{wedding.ciudadTemplo}</small>
                   <LocationLink href={wedding.ceremonyMapUrl} />
                 </article>
               </Reveal>
+
               <Reveal delay={2}>
                 <article className="event-card featured">
                   <span className="event-number">02</span>
-                  <DetailIcon type="reception" />
+                  <div className="event-icon-frame">
+                    <DetailIcon type="reception" />
+                  </div>
                   <p className="eyebrow">Recepción</p>
                   <h3>{wedding.receptionTime}</h3>
-                  <p>Cena · Brindis · Música · Celebración</p>
-                  <small>{wedding.venue}</small>
-                  <EmbeddedMap
-                    src={wedding.receptionMapEmbedUrl}
-                    title="Ubicación de la recepción"
-                  />
+                  <div className="event-divider" aria-hidden="true">
+                    <BotanicalSprig className="event-divider-sprig" />
+                  </div>
+                  <p className="event-venue">
+                    {/* Cena · Brindis · Música · Celebración */}
+                    {wedding.venue}
+                  </p>
+                  {/* <small>{wedding.venue}</small> */}
+                   <small>{wedding.city}</small>
                   <LocationLink href={wedding.receptionMapUrl} />
                 </article>
               </Reveal>
@@ -497,29 +441,46 @@ function App() {
           </section>
 
           <section className="section parents-section">
-            <Reveal>
-              <div className="section-heading centered">
-                <p className="eyebrow olive-text">Con la bendición de</p>
-                <h2>Nuestros padres</h2>
-              </div>
-              <div className="parents-grid">
-                <article className="parents-card">
-                  <p className="eyebrow">Padres de la novia</p>
-                  <h3>
-                    {wedding.brideParents[0]} <span>&amp;</span>{" "}
-                    {wedding.brideParents[1]}
-                  </h3>
-                </article>
-                <article className="parents-card">
-                  <p className="eyebrow">Padres del novio</p>
-                  <h3>
-                    {wedding.groomParents[0]} <span>&amp;</span>{" "}
-                    {wedding.groomParents[1]}
-                  </h3>
-                </article>
-              </div>
-            </Reveal>
+            <div className="section-heading centered">
+              <p className="eyebrow olive-text">Con la bendición de</p>
+              <h2>Nuestros padres</h2>
+            </div>
+            <div className="parents-grid">
+              <article className="parents-card">
+                <p className="eyebrow">Padres de la novia</p>
+                <h3>
+                  {wedding.brideParents[0]} <span>&amp;</span>{" "}
+                  {wedding.brideParents[1]}
+                </h3>
+              </article>
+              <article className="parents-card">
+                <p className="eyebrow">Padres del novio</p>
+                <h3>
+                  {wedding.groomParents[0]} <span>&amp;</span>{" "}
+                  {wedding.groomParents[1]}
+                </h3>
+              </article>
+            </div>
           </section>
+
+          <Reveal>
+            <section className="section sponsors-section">
+              <div className="section-heading centered">
+                <p className="eyebrow olive-text">Y con el cariño de</p>
+                <h2>Nuestros padrinos</h2>
+              </div>
+              <div className="sponsors-grid">
+                {wedding.padrinos.map((padrino) => (
+                  <article className="sponsor-card" key={padrino.role}>
+                    <p className="eyebrow">{padrino.role}</p>
+                    <h3>
+                      {padrino.names[0]} <span>&amp;</span> {padrino.names[1]}
+                    </h3>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </Reveal>
 
           <section className="section details-grid">
             <Reveal>
@@ -535,12 +496,15 @@ function App() {
             </Reveal>
             <Reveal>
               <article>
-                <DetailIcon type="gift" />
+                <div className="detail-icon-frame">
+                  <DetailIcon type="gift" />
+                </div>
                 <p className="eyebrow olive-text">Regalos</p>
                 <h2>Su presencia es nuestro mejor regalo</h2>
                 <p>
-                  Si desean tener un detalle con nosotros, pueden consultar
-                  nuestras mesas de regalos.
+                  Para nosotros lo más importante es celebrar juntos. Si deseas
+                  tener un detalle adicional, puedes consultar nuestra mesa de
+                  regalos.
                 </p>
                 <div className="gift-links">
                   <a
@@ -560,19 +524,16 @@ function App() {
                     Amazon <span>→</span>
                   </a>
                 </div>
-              </article>
-            </Reveal>
-            <Reveal>
-              <article className="sponsors-card">
-                <DetailIcon type="padrinos" />
-                <p className="eyebrow olive-text">Ceremonia religiosa</p>
-                <h2>Padrinos</h2>
-                <p className="sponsors-names">
-                  Victor Gallegos <span>&amp;</span> Cristal Chavez
-                </p>
-                <p>
-                  Gracias por acompañarnos y ser parte tan especial de este día.
-                </p>
+
+                <div className="envelope-note">
+                  <DetailIcon type="envelope" />
+                  <p>
+                    Si prefieres apoyarnos de otra forma, habrá una lluvia de
+                    sobres el día de la boda para quienes deseen contribuir con
+                    nuestra luna de miel. Lo que decidas compartir lo
+                    atesoraremos con todo cariño.
+                  </p>
+                </div>
               </article>
             </Reveal>
           </section>
@@ -580,37 +541,82 @@ function App() {
           <section id="rsvp" className="section rsvp-section">
             <Reveal>
               <div className="rsvp-card">
-  <BotanicalSprig className="rsvp-sprig rsvp-sprig-left" />
-  <BotanicalSprig className="rsvp-sprig rsvp-sprig-right" />
-  <p className="eyebrow">Queremos celebrarlo contigo</p>
-  <h2>Confirma tu asistencia</h2>
+                <BotanicalSprig className="rsvp-sprig rsvp-sprig-left" />
+                <BotanicalSprig className="rsvp-sprig rsvp-sprig-right" />
+                <p className="eyebrow">Queremos celebrarlo contigo</p>
+                <h2>Confirma tu asistencia</h2>
 
-  {guest ? (
-    <>
-      <p className="rsvp-name">{guest.name}</p>
-      <p>Tu pase es válido para <strong><GuestCapacity adults={guest.adults} children={guest.children} /></strong>.</p>
-      <button className="button" onClick={() => setRsvpOpen(true)}>Confirmar asistencia</button>
-    </>
-  ) : folioInvalido ? (
-    <>
-      <div className="folio-error">
-        <span className="folio-error-icon" aria-hidden="true">!</span>
-        <p>Lo sentimos, no encontramos una invitación válida para este enlace.</p>
-      </div>
-      <p>Enviame un mensaje por WhatsApp y con gusto te hago llegar el enlace correcto de tu invitación. </p>
-      <div className="folio-help">
-        <a className="button button-outline" href="/">Intentar de nuevo</a>
-      </div>
-    </>
-  ) : (
-    <>
-      <p>Lo sentimos, no encontramos una invitación válida para este enlace</p>
-      <div className="folio-help">
-        Enviame un mensaje por WhatsApp y con gusto te hago llegar el enlace correcto de tu invitación.
-      </div>
-    </>
-  )}
-</div>
+                {checkingRSVP ? (
+                  <p>Cargando...</p>
+                ) : guest ? (
+                  existingRSVP ? (
+                    <div className="rsvp-already-confirmed">
+                      <p className="rsvp-name">{guest.name}</p>
+                      <p>
+                        {existingRSVP.attendance === "yes"
+                          ? "Ya confirmaste tu asistencia. ¡Nos vemos en la boda! 🤍"
+                          : "Ya nos avisaste que no podrás acompañarnos. Gracias por hacernoslo saber."}
+                      </p>
+                      <small>
+                        Si necesitas corregir tu respuesta, contáctanos
+                        directamente.
+                      </small>
+                    </div>
+                  ) : (
+                    <>
+                      <p className="rsvp-name">{guest.name}</p>
+                      <p>
+                        Tu pase es válido para{" "}
+                        <strong>
+                          <GuestCapacity
+                            adults={guest.adults}
+                            children={guest.children}
+                          />
+                        </strong>
+                        .
+                      </p>
+                      <button
+                        className="button"
+                        onClick={() => setRsvpOpen(true)}
+                      >
+                        Confirmar asistencia
+                      </button>
+                    </>
+                  )
+                ) : folioInvalido ? (
+                  <>
+                    <div className="folio-error">
+                      <span className="folio-error-icon" aria-hidden="true">
+                        !
+                      </span>
+                      <p>
+                        Lo sentimos, no encontramos una invitación válida para
+                        este enlace.
+                      </p>
+                    </div>
+                    <p>
+                      Enviame un mensaje por WhatsApp y con gusto te hago llegar
+                      el enlace correcto de tu invitación.{" "}
+                    </p>
+                    <div className="folio-help">
+                      <a className="button button-outline" href="/">
+                        Intentar de nuevo
+                      </a>
+                    </div>
+                  </>
+                ) : (
+                  <>
+                    <p>
+                      Lo sentimos, no encontramos una invitación válida para
+                      este enlace
+                    </p>
+                    <div className="folio-help">
+                      Enviame un mensaje por WhatsApp y con gusto te hago llegar
+                      el enlace correcto de tu invitación.
+                    </div>
+                  </>
+                )}
+              </div>
             </Reveal>
           </section>
 
@@ -631,17 +637,25 @@ function App() {
                     <div className="rsvp-actions">
                       <button
                         className="button"
-                        onClick={() => setAttendance("yes")}
+                        onClick={() => handleAttendance("yes")}
+                        disabled={submitting}
                       >
-                        Sí, ahí estaremos
+                        {submitting ? "Guardando..." : "Sí, ahí estaremos"}
                       </button>
                       <button
                         className="button button-outline"
-                        onClick={() => setAttendance("no")}
+                        onClick={() => handleAttendance("no")}
+                        disabled={submitting}
                       >
-                        No podremos asistir
+                        {submitting ? "Guardando..." : "No podremos asistir"}
                       </button>
                     </div>
+                    {submitError && (
+                      <p className="rsvp-error">
+                        Hubo un problema al guardar tu confirmación. Por favor
+                        intenta de nuevo.
+                      </p>
+                    )}
                   </>
                 ) : (
                   <>
@@ -653,7 +667,7 @@ function App() {
                     </h2>
                     <p>
                       {attendance === "yes"
-                        ? `Hemos registrado tu intención de asistir. Pase: ${formatGuestCapacity(guest!.adults, guest!.children)}.`
+                        ? `Hemos registrado tu confirmación de asistencia. Pase: ${formatGuestCapacity(guest!.adults, guest!.children)}.`
                         : "Sentiremos mucho no compartir este día contigo, pero agradecemos muchísimo que nos lo hagas saber."}
                     </p>
                     <button

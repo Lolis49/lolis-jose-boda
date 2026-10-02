@@ -130,7 +130,7 @@ a { color: inherit; }
 .event-card p:not(.eyebrow) { line-height:1.7; }
 .event-card a { display:inline-block; margin-top:20px; font-size:.7rem; text-transform:uppercase; letter-spacing:.1em; }
 .event-number { position:absolute; right:25px; top:20px; font-family:"Cormorant Garamond"; font-size:1.4rem; opacity:.6; }
-.location-link { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 42px !important; padding: 11px 16px; border: 1px solid var(--plum); border-radius: 999px; background: transparent; color: var(--plum); font-size: .62rem !important; font-weight: 500; text-decoration: none; transition: background .2s, color .2s, transform .2s; }
+.location-link { display: inline-flex !important; align-items: center; gap: 8px; margin-top: 8px !important; padding: 12px 22px; border: 1px solid var(--plum); border-radius: 999px; background: transparent; color: var(--plum); font-size: .68rem !important; font-weight: 500; letter-spacing: .06em; text-transform: uppercase; text-decoration: none; transition: background .2s, color .2s, transform .2s; }
 .location-link svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
 .location-link:hover { transform: translateY(-2px); background: var(--plum); color: white; }
 .event-card.featured .location-link { border-color: var(--mauve); color: var(--mauve); }
@@ -293,12 +293,57 @@ footer small { letter-spacing:.2em; font-size:.6rem; }
 .event-section .section-heading::after { content: "✦"; display: block; margin-top: 18px; color: var(--dusty-rose); font-size: 1rem; }
 .countdown { border-top: 1px solid rgba(103,86,128,.16); border-bottom: 1px solid rgba(103,86,128,.16); padding: 25px 0; }
 .countdown-item strong { color: var(--plum); }
-.event-card { border: 1px solid rgba(103,86,128,.14); background: var(--ivory); box-shadow: 0 12px 35px rgba(103,86,128,.05); }
+.event-card {
+  position: relative;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 1px solid rgba(103,86,128,.14);
+  background: var(--ivory);
+  box-shadow: 0 12px 35px rgba(103,86,128,.05);
+}
 .event-card.featured { background: var(--plum); }
-.event-card h3 { margin: 13px 0 8px; }
-.detail-icon { display: grid; place-items: center; width: 38px; height: 38px; margin-bottom: 20px; border: 1px solid currentColor; border-radius: 50%; color: var(--olive); }
-.detail-icon svg { width: 21px; height: 21px; }
-.event-card.featured .detail-icon { color: var(--mauve); }
+
+/* Marco circular grande, con doble anillo — mismo espíritu que .dress-code-icon */
+.event-icon-frame {
+  width: 96px;
+  height: 96px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--olive);
+  margin: 4px auto 22px;
+  position: relative;
+}
+.event-icon-frame::before {
+  content: "";
+  position: absolute;
+  inset: -9px;
+  border: 1px solid rgba(169, 183, 162, 0.4); /* olive translúcido */
+  border-radius: 50%;
+}
+.event-card.featured .event-icon-frame { border-color: var(--mauve); }
+.event-card.featured .event-icon-frame::before { border-color: rgba(220,198,231,.4); }
+
+/* El detail-icon ya no lleva su propio círculo — vive dentro del marco */
+.event-icon-frame .detail-icon {
+  width: auto; height: auto; margin-bottom: 0; border: 0;
+  color: var(--olive);
+}
+.event-card.featured .event-icon-frame .detail-icon { color: var(--mauve); }
+.event-icon-frame svg { width: 42px; height: 42px; }
+
+.event-card h3 { margin: 4px 0 6px; }
+
+/* Separador decorativo con ramita en miniatura, en vez de mapa */
+.event-divider { display: flex; justify-content: center; margin: 6px 0 14px; opacity: .6; color: var(--dusty-rose); }
+.event-divider-sprig { width: 30px; height: auto; transform: rotate(90deg); }
+.event-card.featured .event-divider { color: var(--mauve); }
+
+.event-venue { font-size: 1.05rem; font-weight: 500; margin: 0 0 2px; }
+.event-card.featured .event-venue { color: white; }
+
 .event-number { color: var(--dusty-rose); opacity: 1; }
 .event-card.featured .event-number { color: var(--mauve); }
 
@@ -598,4 +643,127 @@ CLASES PARA EL SCROLL */
 
 .calendar-option:hover {
   background: #f5f0eb;
+}
+.detail-icon-frame {
+  width: 76px;
+  height: 76px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 1px solid var(--olive);
+  margin: 0 auto 22px;
+  position: relative;
+}
+.detail-icon-frame::before {
+  content: "";
+  position: absolute;
+  inset: -8px;
+  border: 1px solid rgba(169, 183, 162, 0.4);
+  border-radius: 50%;
+}
+
+/* El detail-icon dentro del marco pierde su propio círculo/tamaño base */
+.detail-icon-frame .detail-icon {
+  width: auto;
+  height: auto;
+  margin-bottom: 0;
+  border: 0;
+  color: var(--olive);
+}
+.detail-icon-frame .detail-icon svg {
+  width: 34px;
+  height: 34px;
+}
+
+.sponsors-card .detail-icon-frame { border-color: var(--plum); }
+.sponsors-card .detail-icon-frame::before { border-color: rgba(103,86,128,.3); }
+.sponsors-card .detail-icon-frame .detail-icon { color: var(--plum); }
+
+.envelope-note {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 28px;
+  padding-top: 24px;
+  border-top: 1px dashed rgba(103, 86, 128, 0.2);
+  text-align: left;
+}
+
+.envelope-note .detail-icon {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin-bottom: 0;
+  border: 1px solid var(--olive);
+  border-radius: 50%;
+  color: var(--olive);
+}
+
+.envelope-note .detail-icon svg {
+  width: 16px;
+  height: 16px;
+}
+
+.envelope-note p {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.detail-icon {
+  display: grid;
+  place-items: center;
+}
+
+.detail-icon svg {
+  display: block;
+}
+
+/* SECCION PADRINOS  */
+.sponsors-section { max-width: none; background: var(--dusty-blue); }
+.sponsors-section .section-heading { margin-bottom: 38px; }
+.sponsors-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(0, 430px));
+  justify-content: center;
+  gap: 20px;
+}
+.sponsor-card {
+  padding: 38px 32px;
+  text-align: center;
+  background: rgba(247,244,247,.8);
+  border: 1px solid rgba(103,86,128,.15);
+}
+.sponsor-card .eyebrow { margin-bottom: 13px; color: var(--plum); }
+.sponsor-card h3 {
+  margin: 0;
+  color: var(--plum);
+  font-size: clamp(1.8rem, 3vw, 2.5rem);
+  line-height: 1.08;
+}
+.sponsor-card h3 span { display: block; margin: 7px 0; color: var(--dusty-rose); font-style: italic; }
+
+@media (max-width: 800px) {
+  .sponsors-grid { grid-template-columns: 1fr; max-width: 430px; margin: 0 auto; }
+}
+
+/* ERROR FIREBASE */
+.rsvp-error {
+  margin-top: 16px;
+  color: #c0603d;
+  font-size: 0.85rem;
+}
+
+/* CSS PARA ESTADO CONFIRMADO */
+.rsvp-already-confirmed p {
+  margin: 10px 0;
+}
+.rsvp-already-confirmed small {
+  display: block;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 0.75rem;
 }

@@ -3,3 +3,4 @@ dist/
 .vite/
 public/img/
 public/music/
+.env

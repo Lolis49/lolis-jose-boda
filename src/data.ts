@@ -10,20 +10,22 @@ export const wedding = {
   dateLabel: "09 · OCTUBRE · 2027",
   dateISO: "2027-10-10T17:00:00-06:00",
   eventEndISO: "2027-10-10T23:59:00",
-  venue: "Hacienda de Ensueño",
-  city: "Parroquia del Señor de la Piedad",
-  ceremonyTime: "5:00 PM",
-  receptionTime: "7:00 PM",
+  templo: "Parroquia del Señor de la Piedad",
+  ciudadTemplo: "Purisima del Rincón, Gto.",
+  venue: "Palapa el Saucito 2",
+  city: "Purisima del Rincón, Gto.",
+  ceremonyTime: "4:00 PM",
+  receptionTime: "6:00 PM",
   brideParents: ["Slviano Espinosa Balleza", "Prudenciana Valdez Collazo"],
   groomParents: ["J Reyes Diaz Vazquez", "Nora Angelica Negrete Lopez"],
   musicTitle: "Nuestra canción",
   musicUrl: "/music/cancion-novios.mp3",
   address: "Dirección pendiente",
   mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.6697244019183!2d-101.87903992656557!3d21.045897187193326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be81abe2a78dd%3A0x337829bc803b9a51!2sParroquia%20Del%20Se%C3%B1or%20De%20La%20Piedad!5e0!3m2!1ses-419!2smx!4v1789946201148!5m2!1ses-419!2smx",
-    ceremonyMapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.6697244019183!2d-101.87903992656557!3d21.045897187193326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be81abe2a78dd%3A0x337829bc803b9a51!2sParroquia%20Del%20Se%C3%B1or%20De%20La%20Piedad!5e0!3m2!1ses-419!2smx!4v1789946201148!5m2!1ses-419!2smx",       // el link normal (para "Ver ubicación")
+  ceremonyMapUrl: "https://maps.app.goo.gl/fzNLACg1qKdeb5kt8",       // el link normal (para "Ver ubicación")
   ceremonyMapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.6697244019183!2d-101.87903992656557!3d21.045897187193326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be81abe2a78dd%3A0x337829bc803b9a51!2sParroquia%20Del%20Se%C3%B1or%20De%20La%20Piedad!5e0!3m2!1ses-419!2smx!4v1789946201148!5m2!1ses-419!2smx", // el iframe de la ceremonia
 
-  receptionMapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.6697244019183!2d-101.87903992656557!3d21.045897187193326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be81abe2a78dd%3A0x337829bc803b9a51!2sParroquia%20Del%20Se%C3%B1or%20De%20La%20Piedad!5e0!3m2!1ses-419!2smx!4v1789946201148!5m2!1ses-419!2smx",
+  receptionMapUrl: "https://maps.app.goo.gl/xWfv1cYzF7qZUmxb6",
   receptionMapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.6697244019183!2d-101.87903992656557!3d21.045897187193326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be81abe2a78dd%3A0x337829bc803b9a51!2sParroquia%20Del%20Se%C3%B1or%20De%20La%20Piedad!5e0!3m2!1ses-419!2smx!4v1789946201148!5m2!1ses-419!2smx", 
   // Sustituye estas direcciones por los enlaces personales de sus mesas de regalo.
   liverpoolGiftUrl: "https://mesaderegalos.liverpool.com.mx/",
@@ -37,12 +39,18 @@ export const wedding = {
     warmIvory: "#F7F4F7",
     olive: "#A9B7A2",
   },
+  padrinos: [
+    { role: "Padrinos de Velación", names: ["Nombre Completo Padrino", "Nombre Completo Madrina"] },
+    // agrega más roles si tienen distintos padrinos (anillos, arras, lazo, etc.)
+    // { role: "Padrinos de Anillos", names: ["Nombre", "Nombre"] },
+    // { role: "Padrinos de Arras", names: ["Nombre", "Nombre"] },
+  ],
 };
 
 export const guests: Record<string, Guest> = {
-  EEGA7775: { name: "Fam Espinosa Valdez", adults: 2, children: 0 },
+EEGA7775: { name: "Fam Espinosa Valdez", adults: 2, children: 0 },
 KXBY7817: { name: "Fam Espinosa Ramirez" , adults: 3, children: 1 },
-PPXP3762: { name: "Fam Espinosa Loredo", adults: 2, children: 2 },
+PPXP3762: { name: "Fam Espinosa Loredo", adults: 2, children: 1 },
 NYLH5874: { name: "Teresa Espinoa", adults: 2, children: 2 },
 MRZY1467: { name: "Fam Espinosa (apellido de Alondra)", adults: 2, children: 1 },
 NQRC7837: { name: "Francisco Espinosa", adults: 2, children: 0 },

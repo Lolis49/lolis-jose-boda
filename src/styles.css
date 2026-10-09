@@ -46,7 +46,7 @@ a { color: inherit; }
 .cover::after { width: 48vw; height: 48vw; right: -22vw; bottom: -15vw; }
 .cover-overlay { position:absolute; inset:0; background: linear-gradient(90deg, rgba(62,57,76,.28), transparent, rgba(62,57,76,.18)); }
 .cover-content { position:relative; z-index:1; text-align:center; padding: 32px; max-width: 700px; }
-.eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: .68rem; margin: 0 0 18px; }
+.eyebrow { text-transform: uppercase; letter-spacing: .22em; font-size: .98rem; margin: 0 0 18px; }
 .monogram { font-family: "Cormorant Garamond", serif; font-size: 4.5rem; line-height: .8; }
 .monogram span, h1 span, .initials span { color: var(--lavender); font-style: italic; }
 .cover h1 { font-family: "Cormorant Garamond", serif; font-size: clamp(3.5rem, 8vw, 6.5rem); font-weight: 400; margin: 28px 0 10px; line-height: .9; }
@@ -766,4 +766,166 @@ CLASES PARA EL SCROLL */
   margin-top: 16px;
   color: var(--muted);
   font-size: 0.75rem;
+}
+
+/* ESTILO VERSICULO */
+.verse-section {
+  position: relative;
+  max-width: none;
+  text-align: center;
+  padding: 90px 8vw;
+  background: var(--ivory);
+  overflow: hidden;
+}
+
+.verse-content {
+  position: relative;
+  z-index: 1;
+  max-width: 680px;
+  margin: 0 auto;
+}
+
+.verse-mark {
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 5rem;
+  line-height: 0.5;
+  color: var(--dusty-rose);
+  margin-bottom: 18px;
+}
+
+.verse-text {
+  font-family: "Cormorant Garamond", serif;
+  font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+  font-weight: 500;
+  font-style: italic;
+  line-height: 1.5;
+  color: var(--plum);
+  margin: 0 0 26px;
+}
+
+.verse-reference {
+  text-transform: uppercase;
+  letter-spacing: 0.22em;
+  font-size: 0.7rem;
+  color: var(--olive);
+  font-weight: 500;
+  margin: 0;
+}
+
+.verse-sprig {
+  position: absolute;
+  width: 170px;
+  color: var(--dusty-blue);
+  opacity: 0.5;
+  z-index: 0;
+}
+
+.verse-sprig-left {
+  left: -55px;
+  top: -40px;
+  transform: rotate(-30deg);
+}
+
+.verse-sprig-right {
+  right: -55px;
+  bottom: -40px;
+  transform: rotate(150deg);
+}
+
+@media (max-width: 800px) {
+  .verse-section { padding: 64px 7vw; }
+  .verse-sprig { width: 130px; }
+}
+
+@media (max-width: 480px) {
+  .verse-section { padding: 50px 24px; }
+  .verse-mark { font-size: 3.8rem; }
+  .verse-sprig { width: 100px; opacity: 0.4; }
+  .verse-sprig-left { left: -40px; top: -25px; }
+  .verse-sprig-right { right: -40px; bottom: -25px; }
+}
+
+/* PETALOS */
+.petals-container {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.petal {
+  position: absolute;
+  top: -5%;
+  background: var(--dusty-rose);
+  border-radius: 0 100% 0 100%;
+  opacity: 0.55;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+  10% { opacity: 0.55; }
+  90% { opacity: 0.4; }
+  100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .petal { animation: none; display: none; }
+}
+
+.sprig-variant-2 { transform: scaleX(-1); } /* espejo, instantáneo sin nuevo SVG */
+.sprig-variant-3 { transform: rotate(45deg) scale(0.85); }
+
+/* BOTONES BRILLO */
+.button-light {
+  position: relative;
+  overflow: hidden;
+}
+
+.button-light::after {
+  content: "";
+  position: absolute;
+  top: 0; left: -75%;
+  width: 50%; height: 100%;
+  background: linear-gradient(120deg, transparent, rgba(255,255,255,.4), transparent);
+  animation: shimmer 3.5s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { left: -75%; }
+  50%, 100% { left: 125%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button-light::after { display: none; }
+}
+
+/* FONDO */
+.story {
+  background-color: #fff;
+  background-image: radial-gradient(rgba(103,86,128,0.025) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+/* DIVIDER */
+.section-divider {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 0 auto;
+  max-width: 300px;
+}
+.section-divider span {
+  flex: 1;
+  height: 1px;
+  background: rgba(103,86,128,.2);
+}
+.divider-sprig {
+  width: 36px;
+  height: auto;
+  color: var(--dusty-rose);
+  opacity: .7;
 }

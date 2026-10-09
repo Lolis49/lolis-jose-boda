@@ -9,6 +9,9 @@ import { DressCodeIcon } from "./components/DressCodeIcon";
 import { AddToCalendar } from "./components/AddToCalendar";
 import { getExistingRSVP, saveRSVP } from "./functions/RSVP";
 import { DetailIcon, ProgramIcon } from "./components/Iconos";
+import { FloatingPetals } from "./components/FloatingPetals";
+import { BotanicalSprig } from "./components/BotanicalSprig";
+import { SectionDivider } from "./components/SectionDivide";
 
 function getFolio() {
   return (
@@ -63,37 +66,6 @@ function GuestCapacity({
   );
 }
 
-function BotanicalSprig({ className = "" }: { className?: string }) {
-  return (
-    <svg
-      className={`botanical-sprig ${className}`}
-      viewBox="0 0 180 245"
-      aria-hidden="true"
-    >
-      <path className="sprig-stem" d="M88 238C93 176 78 119 113 12" />
-      <path
-        className="sprig-leaf"
-        d="M84 183c-38-7-53-33-48-60 34 8 48 33 48 60Z"
-      />
-      <path
-        className="sprig-leaf"
-        d="M91 150c31-22 57-17 72 4-29 21-55 17-72-4Z"
-      />
-      <path
-        className="sprig-leaf"
-        d="M84 113C53 98 45 72 56 49c29 17 37 43 28 64Z"
-      />
-      <path
-        className="sprig-leaf"
-        d="M100 85c19-29 44-34 66-21-18 29-43 35-66 21Z"
-      />
-      <circle className="sprig-bud" cx="113" cy="27" r="7" />
-      <circle className="sprig-bud" cx="66" cy="64" r="5" />
-    </svg>
-  );
-}
-
-
 function LocationLink({ href }: { href: string }) {
   return (
     <a className="location-link" href={href} target="_blank" rel="noreferrer">
@@ -105,8 +77,6 @@ function LocationLink({ href }: { href: string }) {
     </a>
   );
 }
-
-
 
 function App() {
   //SECCION DE RSVP
@@ -188,6 +158,7 @@ function App() {
     <main>
       {!opened && (
         <section className="cover">
+          <FloatingPetals count={15} />
           <div className="cover-overlay" />
           <BotanicalSprig className="cover-sprig cover-sprig-left" />
           <BotanicalSprig className="cover-sprig cover-sprig-right" />
@@ -270,6 +241,7 @@ function App() {
               <BotanicalSprig className="photo-sprig" />
             </div>
           </section>
+          <SectionDivider/>
 
           <section id="historia" className="section story">
             <BotanicalSprig className="story-sprig" />
@@ -310,6 +282,49 @@ function App() {
             </Reveal>
           </section>
 
+          {/* seccion de padres y padrinos */}
+            <section className="section parents-section">
+            <div className="section-heading centered">
+              <p className="eyebrow olive-text">Con la bendición de</p>
+              <h2>Nuestros padres</h2>
+            </div>
+            <div className="parents-grid">
+              <article className="parents-card">
+                <p className="eyebrow">Padres de la novia</p>
+                <h3>
+                  {wedding.brideParents[0]} <span>&amp;</span>{" "}
+                  {wedding.brideParents[1]}
+                </h3>
+              </article>
+              <article className="parents-card">
+                <p className="eyebrow">Padres del novio</p>
+                <h3>
+                  {wedding.groomParents[0]} <span>&amp;</span>{" "}
+                  {wedding.groomParents[1]}
+                </h3>
+              </article>
+            </div>
+          </section>
+
+          <Reveal>
+            <section className="section sponsors-section">
+              <div className="section-heading centered">
+                <p className="eyebrow olive-text">Y con el cariño de</p>
+                <h2>Nuestros padrinos</h2>
+              </div>
+              <div className="sponsors-grid">
+                {wedding.padrinos.map((padrino) => (
+                  <article className="sponsor-card" key={padrino.role}>
+                    <p className="eyebrow">{padrino.role}</p>
+                    <h3>
+                      {padrino.names[0]} <span>&amp;</span> {padrino.names[1]}
+                    </h3>
+                  </article>
+                ))}
+              </div>
+            </section>
+          </Reveal>
+
           <section id="galeria" className="section gallery-section">
             <div className="section-heading centered">
               <p className="eyebrow olive-text">Momentos</p>
@@ -320,7 +335,25 @@ function App() {
             <Gallery />
           </section>
 
+          <Reveal>
+            <section className="section verse-section">
+              <BotanicalSprig className="verse-sprig verse-sprig-left" />
+              <BotanicalSprig className="verse-sprig verse-sprig-right" />
+              <div className="verse-content">
+                <span className="verse-mark" aria-hidden="true">
+                  "
+                </span>
+                <p className="verse-text">
+                  A donde tú vayas, yo iré; y donde tú vivas, yo viviré. Tu
+                  pueblo será mi pueblo, y tu Dios será mi Dios.
+                </p>
+                <p className="verse-reference">Rut 1:16</p>
+              </div>
+            </section>
+          </Reveal>
+
           <section id="evento" className="section event-section">
+           
             <Reveal>
               <div className="section-heading centered">
                 <p className="eyebrow olive-text">Reserva la fecha</p>
@@ -368,7 +401,7 @@ function App() {
                     {wedding.venue}
                   </p>
                   {/* <small>{wedding.venue}</small> */}
-                   <small>{wedding.city}</small>
+                  <small>{wedding.city}</small>
                   <LocationLink href={wedding.receptionMapUrl} />
                 </article>
               </Reveal>
@@ -440,47 +473,7 @@ function App() {
             </div>
           </section>
 
-          <section className="section parents-section">
-            <div className="section-heading centered">
-              <p className="eyebrow olive-text">Con la bendición de</p>
-              <h2>Nuestros padres</h2>
-            </div>
-            <div className="parents-grid">
-              <article className="parents-card">
-                <p className="eyebrow">Padres de la novia</p>
-                <h3>
-                  {wedding.brideParents[0]} <span>&amp;</span>{" "}
-                  {wedding.brideParents[1]}
-                </h3>
-              </article>
-              <article className="parents-card">
-                <p className="eyebrow">Padres del novio</p>
-                <h3>
-                  {wedding.groomParents[0]} <span>&amp;</span>{" "}
-                  {wedding.groomParents[1]}
-                </h3>
-              </article>
-            </div>
-          </section>
-
-          <Reveal>
-            <section className="section sponsors-section">
-              <div className="section-heading centered">
-                <p className="eyebrow olive-text">Y con el cariño de</p>
-                <h2>Nuestros padrinos</h2>
-              </div>
-              <div className="sponsors-grid">
-                {wedding.padrinos.map((padrino) => (
-                  <article className="sponsor-card" key={padrino.role}>
-                    <p className="eyebrow">{padrino.role}</p>
-                    <h3>
-                      {padrino.names[0]} <span>&amp;</span> {padrino.names[1]}
-                    </h3>
-                  </article>
-                ))}
-              </div>
-            </section>
-          </Reveal>
+        
 
           <section className="section details-grid">
             <Reveal>
@@ -555,7 +548,7 @@ function App() {
                       <p>
                         {existingRSVP.attendance === "yes"
                           ? "Ya confirmaste tu asistencia. ¡Nos vemos en la boda! 🤍"
-                          : "Ya nos avisaste que no podrás acompañarnos. Gracias por hacernoslo saber."}
+                          : "Ya nos avisaste que no podrás acompañarnos. Sentiremos mucho no compartir este día contigo, pero agradecemos muchísimo que nos lo hagas saber."}
                       </p>
                       <small>
                         Si necesitas corregir tu respuesta, contáctanos

@@ -54,7 +54,8 @@ export const  ProgramIcon=({
 export const DetailIcon=({
   type,
 }: {
-  type: "ceremony" | "reception" | "dress" | "gift" | "padrinos" | "envelope";
+  type: "ceremony" | "reception" | "dress" | "gift" | "padrinos" |
+   "envelope"|"flower"|"heart"|"rings"|"cross";
 }) =>{
   const paths = {
     ceremony: (
@@ -90,6 +91,10 @@ export const DetailIcon=({
         <circle cx="12" cy="13" r="2.3" />
       </>
     ),
+    flower: <><circle cx="12" cy="12" r="1.8" /><path d="M12 10.2C10 7.5 10 4.5 12 3c2 1.5 2 4.5 0 7.200ZM12 13.800c2 2.700 2 5.700 0 7.200-2-1.500-2-4.500 0-7.200ZM10.200 12C7.500 14 4.500 14 3 12c1.500-2 4.500-2 7.200 0ZM13.800 12c2.700-2 5.700-2 7.200 0-1.500 2-4.500 2-7.200 0Z" /></>,
+    heart: <><path d="M12 20s-7-4.400-7-10a4 4 0 0 1 7-2.500A4 4 0 0 1 19 10c0 5.600-7 10-7 10Z" /></>,
+    rings: <><circle cx="9" cy="14" r="5" /><circle cx="15" cy="14" r="5" /><path d="m12 3 1.500 2L12 7 10.500 5 12 3Z" /></>,
+    cross: <><path d="M12 3v18M7 8h10" /></>,
   };
   return (
     <span className="detail-icon">

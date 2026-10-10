@@ -12,6 +12,7 @@ import { DetailIcon, ProgramIcon } from "./components/Iconos";
 import { FloatingPetals } from "./components/FloatingPetals";
 import { BotanicalSprig } from "./components/BotanicalSprig";
 import { SectionDivider } from "./components/SectionDivide";
+import { OrnamentDivider } from "./components/OrnamentDivider";
 
 function getFolio() {
   return (
@@ -119,7 +120,16 @@ function App() {
   const guest = guests[folio];
   const folioInvalido = folio !== "" && !guest;
 
-  const [opened, setOpened] = useState(false);
+  //const [opened, setOpened] = useState(false);
+  const [stage, setStage] = useState<"closed" | "opening" | "open">("closed");
+  const opened = stage !== "closed"; // tus {opened && ...} siguen funcionando
+
+  const handleOpen = () => {
+    if (stage !== "closed") return;
+    setStage("opening");
+    window.setTimeout(() => setStage("open"), 3000);
+  };
+
   const [rsvpOpen, setRsvpOpen] = useState(false);
   const [attendance, setAttendance] = useState<"yes" | "no" | null>(null);
   // const [countdown, setCountdown] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
@@ -156,29 +166,38 @@ function App() {
 
   return (
     <main>
-      {!opened && (
-        <section className="cover">
+      {stage !== "open" && (
+        <section
+          className={`cover envelope-cover ${stage === "opening" ? "is-opening" : ""}`}
+        >
           <FloatingPetals count={15} />
-          <div className="cover-overlay" />
           <BotanicalSprig className="cover-sprig cover-sprig-left" />
           <BotanicalSprig className="cover-sprig cover-sprig-right" />
-          <div className="cover-content">
+
+          <div className="envelope-scene">
             <p className="eyebrow">Una historia que continúa</p>
-            <div className="monogram">
-              L <span>&</span> J
-            </div>
-            <h1>
-              {wedding.bride} <span>&</span> {wedding.groom}
-            </h1>
-            <p className="cover-date">{wedding.dateLabel}</p>
+
             <button
-              className="button button-light"
-              onClick={() => setOpened(true)}
+              className="envelope"
+              onClick={handleOpen}
+              aria-label="Abrir invitación"
             >
-              Abrir invitación
+              <span className="envelope-back" />
+              <span className="envelope-card">
+                <small>Nos casamos</small>
+                <strong>
+                  {wedding.bride}<i>&amp;</i>{wedding.groom}
+                </strong>
+                <em>{wedding.dateLabel}</em>
+              </span>
+              <span className="envelope-front" />
+              <span className="envelope-flap" />
+              <span className="envelope-seal">L&amp;J</span>
             </button>
+
+            {guest && <p className="envelope-to">Para {guest.name}</p>}
+            <p className="envelope-hint">Toca el sobre para abrir</p>
           </div>
-          <div className="scroll-hint">desliza para comenzar ↓</div>
         </section>
       )}
 
@@ -241,7 +260,7 @@ function App() {
               <BotanicalSprig className="photo-sprig" />
             </div>
           </section>
-          <SectionDivider/>
+          <SectionDivider />
 
           <section id="historia" className="section story">
             <BotanicalSprig className="story-sprig" />
@@ -283,46 +302,68 @@ function App() {
           </section>
 
           {/* seccion de padres y padrinos */}
-            <section className="section parents-section">
+          <Reveal delay={2}>
+          <section className="section parents-section">
+            <BotanicalSprig className="family-sprig family-sprig-left" />
+            <BotanicalSprig className="family-sprig family-sprig-right" />
             <div className="section-heading centered">
               <p className="eyebrow olive-text">Con la bendición de</p>
-              <h2>Nuestros padres</h2>
+              <h2>
+                Nuestros <em>padres</em>
+              </h2>
+              <OrnamentDivider />
             </div>
             <div className="parents-grid">
-              <article className="parents-card">
+              <article className="parents-card arch-card">
+                <div className="arch-icon">
+                  <DetailIcon type="flower" />
+                </div>
                 <p className="eyebrow">Padres de la novia</p>
-                <h3>
+                <h3 className="script-names">
                   {wedding.brideParents[0]} <span>&amp;</span>{" "}
                   {wedding.brideParents[1]}
                 </h3>
               </article>
-              <article className="parents-card">
+              <article className="parents-card arch-card">
+                <div className="arch-icon">
+                  <DetailIcon type="flower" />
+                </div>
                 <p className="eyebrow">Padres del novio</p>
-                <h3>
+                <h3 className="script-names">
                   {wedding.groomParents[0]} <span>&amp;</span>{" "}
                   {wedding.groomParents[1]}
                 </h3>
               </article>
             </div>
           </section>
-
-          <Reveal>
-            <section className="section sponsors-section">
-              <div className="section-heading centered">
-                <p className="eyebrow olive-text">Y con el cariño de</p>
-                <h2>Nuestros padrinos</h2>
-              </div>
-              <div className="sponsors-grid">
-                {wedding.padrinos.map((padrino) => (
-                  <article className="sponsor-card" key={padrino.role}>
-                    <p className="eyebrow">{padrino.role}</p>
-                    <h3>
-                      {padrino.names[0]} <span>&amp;</span> {padrino.names[1]}
-                    </h3>
-                  </article>
-                ))}
-              </div>
-            </section>
+          </Reveal>
+          <Reveal delay={2}>
+          <section className="section sponsors-section">
+            <BotanicalSprig className="family-sprig family-sprig-left" />
+            <BotanicalSprig className="family-sprig family-sprig-right" />
+            <div className="section-heading centered">
+              <p className="eyebrow olive-text">Y con el cariño de</p>
+              <h2>
+                Nuestros <em>padrinos</em>
+              </h2>
+              <OrnamentDivider />
+            </div>
+            <div className="sponsors-grid">
+              {wedding.padrinos.map((padrino, i) => (
+                <article className="sponsor-card arch-card" key={padrino.role}>
+                  <div className="arch-icon">
+                    <DetailIcon
+                      type={(["cross", "rings", "heart"] as const)[i % 3]}
+                    />
+                  </div>
+                  <p className="eyebrow">{padrino.role}</p>
+                  <h3 className="script-names">
+                    {padrino.names[0]} <span>&amp;</span> {padrino.names[1]}
+                  </h3>
+                </article>
+              ))}
+            </div>
+          </section>
           </Reveal>
 
           <section id="galeria" className="section gallery-section">
@@ -353,7 +394,6 @@ function App() {
           </Reveal>
 
           <section id="evento" className="section event-section">
-           
             <Reveal>
               <div className="section-heading centered">
                 <p className="eyebrow olive-text">Reserva la fecha</p>
@@ -472,8 +512,6 @@ function App() {
               ))}
             </div>
           </section>
-
-        
 
           <section className="section details-grid">
             <Reveal>

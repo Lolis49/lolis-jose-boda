@@ -55,9 +55,23 @@ export const DetailIcon=({
   type,
 }: {
   type: "ceremony" | "reception" | "dress" | "gift" | "padrinos" |
-   "envelope"|"flower"|"heart"|"rings"|"cross";
+   "envelope"|"flower"|"heart"|"rings"|"cross"|"parents"|"church";
 }) =>{
   const paths = {
+    church: (
+      <>
+        <path d="M12 2v5M10 4h4M7 21V11l5-4 5 4v10M3 21V15l4-3M21 21V15l-4-3M2 21h20" />
+        <path d="M10 21v-4a2 2 0 0 1 4 0v4" />
+        <circle cx="12" cy="12" r="1" />
+      </>
+    ),
+    parents: (
+      <>
+        <circle cx="8" cy="7" r="3" />
+        <circle cx="17" cy="8" r="2.5" />
+        <path d="M2 21v-2a6 6 0 0 1 12 0v2M16 13a5 5 0 0 1 6 5v3" />
+      </>
+    ),
     ceremony: (
       <>
         <path d="M5 18h14M7 18V9l5-4 5 4v9M4 21h16M10 12h4M12 10v4" />

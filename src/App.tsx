@@ -13,6 +13,7 @@ import { FloatingPetals } from "./components/FloatingPetals";
 import { BotanicalSprig } from "./components/BotanicalSprig";
 import { SectionDivider } from "./components/SectionDivide";
 import { OrnamentDivider } from "./components/OrnamentDivider";
+import { PaperDefs, PaperFlowers } from "./components/PaperDefs";
 
 function getFolio() {
   return (
@@ -166,6 +167,7 @@ function App() {
 
   return (
     <main>
+       <PaperDefs />
       {stage !== "open" && (
         <section
           className={`cover envelope-cover ${stage === "opening" ? "is-opening" : ""}`}
@@ -195,7 +197,7 @@ function App() {
               <span className="envelope-seal">L&amp;J</span>
             </button>
 
-            {guest && <p className="envelope-to">Para {guest.name}</p>}
+            {guest && <p className="envelope-to">Para: <strong>{guest.name}</strong></p>}
             <p className="envelope-hint">Toca el sobre para abrir</p>
           </div>
         </section>
@@ -214,7 +216,7 @@ function App() {
               <a href="#galeria">Galería</a>
             </div>
           </nav>
-          {folioInvalido && (
+          {!guest && (
             <div className="folio-banner">
               No encontramos tu invitación. Desliza hasta el final para más
               información, o contáctanos directamente.
@@ -222,6 +224,7 @@ function App() {
           )}
 
           <section id="inicio" className="hero section">
+             <PaperFlowers className="paper-flowers--top" />
             <Reveal>
               <div className="hero-copy">
                 <p className="eyebrow">Con mucha alegría</p>
@@ -316,7 +319,7 @@ function App() {
             <div className="parents-grid">
               <article className="parents-card arch-card">
                 <div className="arch-icon">
-                  <DetailIcon type="flower" />
+                  <DetailIcon type="parents" />
                 </div>
                 <p className="eyebrow">Padres de la novia</p>
                 <h3 className="script-names">
@@ -326,7 +329,7 @@ function App() {
               </article>
               <article className="parents-card arch-card">
                 <div className="arch-icon">
-                  <DetailIcon type="flower" />
+                  <DetailIcon type="parents" />
                 </div>
                 <p className="eyebrow">Padres del novio</p>
                 <h3 className="script-names">
@@ -349,12 +352,10 @@ function App() {
               <OrnamentDivider />
             </div>
             <div className="sponsors-grid">
-              {wedding.padrinos.map((padrino, i) => (
+              {wedding.padrinos.map((padrino) => (
                 <article className="sponsor-card arch-card" key={padrino.role}>
                   <div className="arch-icon">
-                    <DetailIcon
-                      type={(["cross", "rings", "heart"] as const)[i % 3]}
-                    />
+                    <DetailIcon type="church" />
                   </div>
                   <p className="eyebrow">{padrino.role}</p>
                   <h3 className="script-names">
@@ -716,6 +717,8 @@ function App() {
           <audio
             ref={musicRef}
             preload="metadata"
+            onPlay={() => setMusicPlaying(true)}
+            onPause={() => setMusicPlaying(false)}
             onEnded={() => setMusicPlaying(false)}
           >
             <source src={wedding.musicUrl} type="audio/mpeg" />
@@ -732,13 +735,14 @@ function App() {
             aria-pressed={musicPlaying}
           >
             <span className="music-float-icon" aria-hidden="true">
-              {musicPlaying ? "Ⅱ" : "♪"}
+              ♪
             </span>
-            <span className="music-float-copy">
-              <small>
-                {musicPlaying ? "Reproduciendo" : "Nuestra canción"}
-              </small>
-              <strong>{musicPlaying ? "Pausar" : "Escuchar"}</strong>
+            <span className="music-float-status" aria-hidden="true">
+              {musicPlaying ? (
+                <span className="music-equalizer"><i /><i /><i /></span>
+              ) : (
+                <span className="music-pause"><i /><i /></span>
+              )}
             </span>
           </button>
 

@@ -1498,3 +1498,5 @@ CLASES PARA EL SCROLL */
 @media (max-width: 480px) {
   .pass-dialog .admin-actions > .button { flex: 1 1 100%; justify-content: center; text-align: center; }
 }
+.admin-whatsapp { display: inline-flex; align-items: center; text-decoration: none; }
+.admin-send-hint { color: var(--ink); font-size: .85rem; line-height: 1.7; }

@@ -101,7 +101,7 @@ YXEZ9186: { name: "Sandra Vazquez", adults: 2, children: 0 },
 RKSU6685: { name: "Angie amiga de Lupe", adults: 0, children: 0 }
 };
 export const galleryPhotos = [
-  { src: "/img/novios9.jpg", alt: "Los novios en el parque" },
+  { src: "/img/novios9.jpg", alt: "Los novios con pastel" },
   { src: "/img/novios8.jpg", alt: "Primera cita" },
   { src: "/img/novios3.jpg", alt: "Viaje juntos" },
   { src: "/img/novios4.jpg", alt: "Pedida de mano" },

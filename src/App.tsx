@@ -128,6 +128,7 @@ function App() {
 
   const handleOpen = () => {
     if (stage !== "closed") return;
+    void musicRef.current?.play().catch(() => setMusicPlaying(false));
     setStage("opening");
     window.setTimeout(() => setStage("open"), 3000);
   };
@@ -169,6 +170,15 @@ function App() {
   return (
     <main className={`stage-${stage}`}>
       <PaperDefs />
+      <audio
+        ref={musicRef}
+        preload="metadata"
+        onPlay={() => setMusicPlaying(true)}
+        onPause={() => setMusicPlaying(false)}
+        onEnded={() => setMusicPlaying(false)}
+      >
+        <source src={wedding.musicUrl} type="audio/mpeg" />
+      </audio>
       {stage !== "open" && (
         <section
           className={`cover envelope-cover ${stage === "opening" ? "is-opening" : ""}`}
@@ -746,15 +756,6 @@ function App() {
             </div>
           )}
 
-          <audio
-            ref={musicRef}
-            preload="metadata"
-            onPlay={() => setMusicPlaying(true)}
-            onPause={() => setMusicPlaying(false)}
-            onEnded={() => setMusicPlaying(false)}
-          >
-            <source src={wedding.musicUrl} type="audio/mpeg" />
-          </audio>
           <button
             className={`music-float ${musicPlaying ? "is-playing" : ""}`}
             type="button"

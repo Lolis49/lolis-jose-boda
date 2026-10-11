@@ -31,7 +31,7 @@ export const Countdown=({ targetDateISO }: { targetDateISO: string }) =>{
         ["Segundos", countdown.seconds],
       ].map(([label, value]) => (
         <div className="countdown-item" key={label}>
-          <strong>{formatNumber(Number(value))}</strong>
+          <strong key={String(value)} className="tick">{formatNumber(Number(value))}</strong>
           <span>{label}</span>
         </div>
       ))}

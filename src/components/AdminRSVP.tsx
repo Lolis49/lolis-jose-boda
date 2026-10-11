@@ -469,26 +469,23 @@ export function AdminRSVP() {
             aria-labelledby="pass-title"
             onCancel={() => setPass(null)}
           >
-            <h2 id="pass-title">Pase de {pass.name}</h2>
+            <div className="pass-dialog-header">
+              <h2 id="pass-title">Pase de {pass.name}</h2>
+              <button type="button" className="pass-dialog-close" onClick={() => setPass(null)} aria-label="Cerrar vista previa del pase" title="Cerrar">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
+              </button>
+            </div>
             <img
               src={pass.url}
               alt={`Pase digital de ${pass.name}, folio ${pass.folio}`}
             />
-            <div className="admin-actions">
+            <div className="admin-actions pass-dialog-actions">
               <a
                 className="button"
                 href={pass.url}
                 download={`pase-${pass.folio.replace(/[^a-zA-Z0-9_-]/g, "_")}.png`}
               >
                 Descargar PNG
-              </a>
-              <a
-                className="button button-outline"
-                href={wedding.receptionMapUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                Cómo llegar
               </a>
               {passResponse && (
                 <a

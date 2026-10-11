@@ -1,0 +1,40 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isAdmin() {
+      return request.auth != null && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    match /admins/{uid} {
+      allow get: if request.auth != null && request.auth.uid == uid;
+      allow list, write: if false;
+    }
+    match /rsvps/{folio} {
+      allow read: if isAdmin();
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasAll(['folio', 'guestName', 'attendance', 'adults', 'children', 'createdAt']) &&
+        request.resource.data.keys().hasOnly(['folio', 'guestName', 'attendance', 'adults', 'children', 'createdAt']) &&
+        request.resource.data.folio == folio &&
+        request.resource.data.guestName is string &&
+        request.resource.data.guestName.size() > 0 && request.resource.data.guestName.size() <= 200 &&
+        request.resource.data.attendance in ['yes', 'no'] &&
+        request.resource.data.adults is int && request.resource.data.adults >= 0 && request.resource.data.adults <= 100 &&
+        request.resource.data.children is int && request.resource.data.children >= 0 && request.resource.data.children <= 100 &&
+        request.resource.data.createdAt == request.time &&
+        getAfter(/databases/$(database)/documents/rsvpStatus/$(folio)).data.attendance == request.resource.data.attendance
+      );
+      allow update, delete: if false;
+    }
+    match /rsvpStatus/{folio} {
+      // Only the answer is exposed for a known folio, never guest details.
+      allow get: if true;
+      allow list: if isAdmin();
+      allow create: if isAdmin() || (
+        request.resource.data.keys().hasOnly(['attendance']) &&
+        request.resource.data.attendance in ['yes', 'no'] &&
+        !exists(/databases/$(database)/documents/rsvps/$(folio)) &&
+        getAfter(/databases/$(database)/documents/rsvps/$(folio)).data.attendance == request.resource.data.attendance
+      );
+      allow update, delete: if false;
+    }
+  }
+}

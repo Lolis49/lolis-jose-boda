@@ -1473,3 +1473,28 @@ CLASES PARA EL SCROLL */
   .hero-copy > * { opacity: 1; animation: none !important; }
   .reveal.reveal-curtain { clip-path: none; }
 }
+
+.admin-page { min-height: 100vh; padding: 48px 20px; }
+.admin-panel { max-width: 1100px; margin: auto; padding: clamp(20px, 4vw, 48px); background: var(--white); border: 1px solid var(--lavender); border-radius: 16px; }
+.admin-panel h1 { font-family: 'Cormorant Garamond', serif; font-size: clamp(2.4rem, 5vw, 3.5rem); margin-top: 0; color: var(--plum); }
+.admin-login { display: grid; gap: 20px; max-width: 400px; }
+.admin-login label { display: grid; gap: 8px; }
+.admin-login input { width: 100%; padding: 12px; border: 1px solid var(--lavender); border-radius: 6px; }
+.admin-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 24px 0; }
+.admin-panel button:disabled { opacity: .5; cursor: wait; }
+.admin-table { overflow-x: auto; margin: 24px 0; }
+.admin-table table { width: 100%; border-collapse: collapse; text-align: left; font-size: .85rem; }
+.admin-table th, .admin-table td { padding: 14px 12px; border-bottom: 1px solid var(--lavender); }
+.admin-table th { color: var(--plum); background: var(--ivory); }
+.pass-dialog { width: min(540px, calc(100vw - 32px)); max-height: 90vh; overflow-y: auto; border: 1px solid var(--lavender); border-radius: 16px; padding: 24px; color: var(--ink); background: var(--ivory); }
+.pass-dialog::backdrop { background: rgba(62, 57, 76, .65); }
+.pass-dialog h2 { margin: 0 0 18px; font-family: 'Cormorant Garamond', serif; font-size: 1.8rem; }
+.pass-dialog img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.pass-dialog a.button { text-decoration: none; display: inline-flex; align-items: center; }
+.admin-table .button { white-space: nowrap; }
+.pass-dialog { padding: clamp(12px, 3vw, 24px); }
+.pass-dialog img { max-width: 100%; aspect-ratio: 1080 / 1600; object-fit: contain; }
+.pass-dialog .admin-actions { gap: 10px; }
+@media (max-width: 480px) {
+  .pass-dialog .admin-actions > .button { flex: 1 1 100%; justify-content: center; text-align: center; }
+}

@@ -432,6 +432,14 @@ function App() {
               <AddToCalendar />
             </div>
 
+            <Reveal>
+              <PhotoGallery
+                src="/img/novios7.jpg"
+                alt={`${wedding.bride} y ${wedding.groom}`}
+                shape="oval"
+              />
+            </Reveal>
+
             <div className="events-grid">
               <Reveal delay={1}>
                 <article className="event-card">

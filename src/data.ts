@@ -11,9 +11,9 @@ export const wedding = {
   dateISO: "2027-10-09T17:00:00-06:00",
   eventEndISO: "2027-10-09T23:59:00",
   templo: "Parroquia del Señor de la Piedad",
-  ciudadTemplo: "Purisima del Rincón, Gto.",
+  ciudadTemplo: "C. Juan Pablo Segundo 124A, Guanajuatito, 36416 Purísima del Rincón, Gto.",
   venue: "Palapa el Saucito 2",
-  city: "Purisima del Rincón, Gto.",
+  city: "Sajonia 462, 36406 Purísima del Rincón, Gto.",
   ceremonyTime: "4:00 PM",
   receptionTime: "6:00 PM",
   brideParents: ["Silviano Espinosa Balleza", "Prudenciana Valdez Collazo"],
@@ -101,8 +101,8 @@ YXEZ9186: { name: "Sandra Vazquez", adults: 2, children: 0 },
 RKSU6685: { name: "Angie amiga de Lupe", adults: 0, children: 0 }
 };
 export const galleryPhotos = [
-  { src: "/img/novios1.jpg", alt: "Los novios en el parque" },
-  { src: "/img/novios2.jpg", alt: "Primera cita" },
+  { src: "/img/novios9.jpg", alt: "Los novios en el parque" },
+  { src: "/img/novios8.jpg", alt: "Primera cita" },
   { src: "/img/novios3.jpg", alt: "Viaje juntos" },
   { src: "/img/novios4.jpg", alt: "Pedida de mano" },
   { src: "/img/novios5.jpg", alt: "Con la familia" },

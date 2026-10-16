@@ -123,7 +123,7 @@ a { color: inherit; }
 .story { background: var(--white); }
 .story-grid { display:grid; grid-template-columns: .9fr 1fr; gap:8vw; align-items:center; margin-top:50px; }
 .tall { min-height:650px; }
-.story-copy { max-width:520px; line-height:2; color:var(--muted); }
+.story-copy { max-width:520px; line-height:2; color:var(--muted); text-align:center; }
 .story-copy p { margin-bottom:28px; }
 .initials { font-family:"Cormorant Garamond"; font-size:4rem; color:var(--plum); margin-top:45px; }
 

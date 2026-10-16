@@ -98,7 +98,8 @@ PXJC3648: { name: "Abraham Aldana ", adults: 2, children: 0 },
 NAND1479: { name: "Nacho", adults: 2, children: 0 },
 TDJA8715: { name: "Claudia", adults: 1, children: 1 },
 YXEZ9186: { name: "Sandra Vazquez", adults: 2, children: 0 },
-RKSU6685: { name: "Angie amiga de Lupe", adults: 0, children: 0 }
+RKSU6685: { name: "Angie amiga de Lupe", adults: 0, children: 0 },
+LMNP9832: { name: "Fam Garcia Lopez", adults: 2, children: 2 },
 };
 export const galleryPhotos = [
   { src: "/img/novios9.jpg", alt: "Los novios con pastel" },

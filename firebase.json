@@ -1,0 +1,11 @@
+{
+  "hosting": {
+    "site": "bodalolisjose",
+    "public": "dist",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}

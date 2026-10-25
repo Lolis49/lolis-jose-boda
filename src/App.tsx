@@ -1,10 +1,8 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { guests, wedding } from "./data";
-import { useScrollReveal } from "./functions/useScrollReveal";
 import { Reveal } from "./components/Reveal";
 import { Countdown } from "./components/countDown";
 import { Gallery } from "./components/Gallery";
-import { EmbeddedMap } from "./components/Map";
 import { DressCodeIcon } from "./components/DressCodeIcon";
 import { PhotoGallery } from "./components/PhotoGallery";
 import { AddToCalendar } from "./components/AddToCalendar";
@@ -294,7 +292,7 @@ function App() {
             <Reveal>
               <div className="section-heading">
                 <p className="eyebrow olive-text">Nuestra historia</p>
-                <h2>
+                <h2 className="centered">
                   Y así comienza
                   <br />
                   <em>un nuevo capítulo</em>
@@ -569,7 +567,7 @@ function App() {
               </article>
             </Reveal>
             <Reveal>
-              <article>
+              <article className="centered">
                 <div className="detail-icon-frame">
                   <DetailIcon type="gift" />
                 </div>

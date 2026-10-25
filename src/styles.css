@@ -98,6 +98,7 @@ a { color: inherit; }
 .guest-capacity, .guest-card .guest-capacity { display: inline-flex; align-items: center; flex-wrap: nowrap; gap: 9px; }
 .guest-capacity-item, .guest-card .guest-capacity-item { display: inline-flex; align-items: center; gap: 3px; white-space: nowrap; }
 .guest-capacity-item svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.guest-card .guest-capacity-item { font-size: .8rem; }
 
 .music-float { position: fixed; z-index: 30; right: 24px; bottom: 24px; display: flex; align-items: center; justify-content: center; width: 52px; height: 52px; padding: 0; border: 1px solid rgba(255,255,255,.55); border-radius: 50%; background: var(--plum); color: white; box-shadow: 0 10px 28px rgba(62,57,76,.28); cursor: pointer; transition: transform .2s, background .2s; }
 .music-float:hover { transform: translateY(-2px); }
@@ -123,7 +124,7 @@ a { color: inherit; }
 .story { background: var(--white); }
 .story-grid { display:grid; grid-template-columns: .9fr 1fr; gap:8vw; align-items:center; margin-top:50px; }
 .tall { min-height:650px; }
-.story-copy { max-width:520px; line-height:2; color:var(--muted); }
+.story-copy { max-width:520px; line-height:2; color:var(--muted); text-align:center; }
 .story-copy p { margin-bottom:28px; }
 .initials { font-family:"Cormorant Garamond"; font-size:4rem; color:var(--plum); margin-top:45px; }
 

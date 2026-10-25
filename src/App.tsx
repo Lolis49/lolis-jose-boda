@@ -292,7 +292,7 @@ function App() {
             <Reveal>
               <div className="section-heading">
                 <p className="eyebrow olive-text">Nuestra historia</p>
-                <h2>
+                <h2 className="centered">
                   Y así comienza
                   <br />
                   <em>un nuevo capítulo</em>

@@ -12,8 +12,8 @@ export const wedding = {
   eventEndISO: "2027-10-09T23:59:00",
   templo: "Parroquia del Señor de la Piedad",
   ciudadTemplo: "C. Juan Pablo Segundo 124A, Guanajuatito, 36416 Purísima del Rincón, Gto.",
-  venue: "Palapa el Saucito 2",
-  city: "Sajonia 462, 36406 Purísima del Rincón, Gto.",
+  venue: "Palapa Bosques",
+  city: "Carretera Purísima Doblado Km 8, 36424 Palenque,Purisima del Rincón, Gto.",
   ceremonyTime: "4:00 PM",
   receptionTime: "6:00 PM",
   brideParents: ["Silviano Espinosa Balleza", "Prudenciana Valdez Collazo"],
@@ -25,12 +25,12 @@ export const wedding = {
   ceremonyMapUrl: "https://maps.app.goo.gl/fzNLACg1qKdeb5kt8",       // el link normal (para "Ver ubicación")
   ceremonyMapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.6697244019183!2d-101.87903992656557!3d21.045897187193326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be81abe2a78dd%3A0x337829bc803b9a51!2sParroquia%20Del%20Se%C3%B1or%20De%20La%20Piedad!5e0!3m2!1ses-419!2smx!4v1789946201148!5m2!1ses-419!2smx", // el iframe de la ceremonia
 
-  receptionMapUrl: "https://maps.app.goo.gl/xWfv1cYzF7qZUmxb6",
-  receptionMapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.6697244019183!2d-101.87903992656557!3d21.045897187193326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be81abe2a78dd%3A0x337829bc803b9a51!2sParroquia%20Del%20Se%C3%B1or%20De%20La%20Piedad!5e0!3m2!1ses-419!2smx!4v1789946201148!5m2!1ses-419!2smx", 
+  receptionMapUrl: "https://maps.app.goo.gl/Twyf7qspPVEyw8116",
+  receptionMapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.3001254167875!2d-101.8976559265679!3d20.980603189434373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be7f79e7fa68b%3A0xbcea562dc1dc409!2sPALAPA%20BOSQUES!5e0!3m2!1ses-419!2smx!4v1792968309462!5m2!1ses-419!2smx", 
   // Sustituye estas direcciones por los enlaces personales de sus mesas de regalo.
   liverpoolGiftUrl: "https://mesaderegalos.liverpool.com.mx/",
   amazonGiftUrl: "https://www.amazon.com.mx/wedding/registry",
-  dressCode: "Formal",
+  dressCode: "Casual elegante",
   colors: {
     lavender: "#C7B4E1",
     dustyBlue: "#B7C7E0",
@@ -54,7 +54,7 @@ PPXP3762: { name: "Fam Espinosa Loredo", adults: 2, children: 1 },
 NYLH5874: { name: "Teresa Espinoa", adults: 2, children: 2 },
 MRZY1467: { name: "Fam Espinosa (apellido de Alondra)", adults: 2, children: 1 },
 NQRC7837: { name: "Francisco Espinosa", adults: 2, children: 0 },
-DKWY3295: { name: "Reyna", adults: 2, children: 0 },
+DKWY3295: { name: "Reyna Espinosa", adults: 2, children: 0 },
 YXYY8739: { name: "Carolina Valdez", adults: 4, children: 0 },
 JXNF4624: { name: "Natividad Valdez", adults: 3, children: 0 },
 XHMJ3987: { name: "Angeles Valdez", adults: 2, children: 0 },

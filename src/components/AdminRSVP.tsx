@@ -1,3 +1,4 @@
+import { AdminGuests } from "./AdminGuests";
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import {
   onAuthStateChanged,
@@ -335,6 +336,8 @@ export function AdminRSVP() {
         {notice && <p role="status">{notice}</p>}
         {access === "admin" && (
           <>
+            <AdminGuests />
+            <h2>Respuestas de asistencia</h2>
             <p>
               {rows.length} respuestas · {attending.length} confirmaciones ·{" "}
               {rows.length - attending.length} no asistirán

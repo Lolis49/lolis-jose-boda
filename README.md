@@ -83,3 +83,14 @@ Enviar invitación por WhatsApp abre el contacto y prepara el mensaje con el enl
 Publica manualmente el contenido completo de firestore.rules en la consola de Firebase antes de usar esta versión: incluye los permisos de guestContacts y la eliminación de guests. No necesitas desplegar reglas por terminal.
 
 Verificación de enlaces, teléfonos e importación Excel: ejecuta `node verify-guests.mjs`.
+
+Antes del primer despliegue, configura estas variables en **Settings → Secrets and variables → Actions → Variables** del repositorio. Sus valores están en Firebase Console → Project settings → General → Your apps → SDK setup and configuration:
+
+- `VITE_FIREBASE_API_KEY`
+- `VITE_FIREBASE_AUTH_DOMAIN`
+- `VITE_FIREBASE_PROJECT_ID`
+- `VITE_FIREBASE_STORAGE_BUCKET`
+- `VITE_FIREBASE_SENDER_ID`
+- `VITE_FIREBASE_APP_ID`
+
+Son valores de configuración del cliente web y quedan visibles en el JavaScript publicado; protege el proyecto con Firebase Authentication y reglas de Firestore, no tratando esta configuración como contraseña.

@@ -1,19 +1,12 @@
-import { collection, addDoc, query, where, getDocs, serverTimestamp } from "firebase/firestore";
+import { doc, getDoc, runTransaction, serverTimestamp } from "firebase/firestore";
 import { db } from "../database/firebase";
 
 export async function getExistingRSVP(folio: string) {
-  const q = query(collection(db, "rsvps"), where("folio", "==", folio));
-  const snapshot = await getDocs(q);
-  if (snapshot.empty) return null;
-
-  const doc = snapshot.docs[0];
-  return { id: doc.id, ...doc.data() } as {
+  const snapshot = await getDoc(doc(db, "rsvpStatus", folio));
+  if (!snapshot.exists()) return null;
+  return { id: snapshot.id, ...snapshot.data() } as {
     id: string;
-    folio: string;
-    guestName: string;
     attendance: "yes" | "no";
-    adults: number;
-    children: number;
   };
 }
 
@@ -31,13 +24,19 @@ export async function saveRSVP({
   children: number;
 }) {
   try {
-    await addDoc(collection(db, "rsvps"), {
-      folio,
-      guestName,
-      attendance,
-      adults,
-      children,
-      createdAt: serverTimestamp(),
+    await runTransaction(db, async (transaction) => {
+      const reference = doc(db, "rsvps", folio);
+      const status = doc(db, "rsvpStatus", folio);
+      if ((await transaction.get(status)).exists()) throw new Error("Este folio ya respondió el RSVP.");
+      transaction.set(reference, {
+        folio,
+        guestName,
+        attendance,
+        adults,
+        children,
+        createdAt: serverTimestamp(),
+      });
+      transaction.set(status, { attendance });
     });
     return { success: true };
   } catch (error) {

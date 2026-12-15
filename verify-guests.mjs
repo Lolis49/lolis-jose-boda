@@ -1,0 +1,35 @@
+﻿import fs from 'node:fs';
+import assert from 'node:assert/strict';
+import ts from 'typescript';
+import ExcelJS from 'exceljs';
+const files=['.check-data.mjs','.check-invitation.mjs','.check-excel.mjs'];
+const compile=path=>ts.transpileModule(fs.readFileSync(path,'utf8'),{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
+try {
+ fs.writeFileSync(files[0],compile('src/data.ts'));
+ fs.writeFileSync(files[1],compile('src/helpers/guestInvitation.ts').replace('"../data"','"./.check-data.mjs"'));
+ fs.writeFileSync(files[2],compile('src/helpers/guestExcel.ts').replace('"./guestInvitation"','"./.check-invitation.mjs"'));
+ const {normalizePhone,invitationLink,invitationWhatsApp}=await import('./.check-invitation.mjs');
+ const {validateGuestRows,readGuestExcel}=await import('./.check-excel.mjs');
+ assert.equal(normalizePhone('(477) 123-4567'),'524771234567');
+ assert.equal(normalizePhone('+1 212 555 1234'),'12125551234');
+ assert.equal(normalizePhone(''),'');
+ assert.throws(()=>normalizePhone('123abc4567890'));
+ assert.equal(invitationLink('FAM001','https://boda.example/sub/?admin=rsvp#edit'),'https://boda.example/sub/?folio=FAM001');
+ const guest={folio:'FAM001',name:'Familia García',adults:2,children:1,table:'5',phone:'4771234567'};
+ const wa=new URL(invitationWhatsApp(guest,'https://boda.example/?admin=rsvp'));
+ assert.equal(wa.pathname,'/524771234567');
+ assert.ok(wa.searchParams.get('text').includes('https://boda.example/?folio=FAM001'));
+ assert.equal(new URL(invitationWhatsApp({...guest,phone:''},'https://boda.example/')).hostname,'api.whatsapp.com');
+ const headers=['Folio','Nombre','Adultos','Niños','Mesa'];
+ assert.equal(validateGuestRows([headers,['ABC','Familia','2','1','5']])[0].phone,undefined);
+ const extended=[...headers,'Teléfono']; const row=['001','Familia García','2','1','5','4771234567'];
+ assert.equal(validateGuestRows([extended,row])[0].phone,'524771234567');
+ assert.throws(()=>validateGuestRows([extended,[...row.slice(0,5),'abc']]));
+ assert.throws(()=>validateGuestRows([extended,row,row]));
+ assert.throws(()=>validateGuestRows([headers,['ABC','Nombre','-1','0','']]));
+ const book=new ExcelJS.Workbook(); book.addWorksheet('Invitados').addRows([extended,row]);
+ const bytes=await book.xlsx.writeBuffer();
+ const parsed=await readGuestExcel({name:'test.xlsx',size:bytes.length,arrayBuffer:async()=>bytes});
+ assert.equal(parsed[0].phone,'524771234567'); assert.equal(parsed[0].folio,'001');
+ console.log('Correcto: teléfonos, enlaces, WhatsApp, Excel con y sin teléfono, duplicados y cantidades inválidas.');
+} finally { for(const file of files) if(fs.existsSync(file)) fs.unlinkSync(file); }

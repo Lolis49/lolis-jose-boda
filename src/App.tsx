@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { guests, wedding } from "./data";
+import { wedding, type Guest } from "./data";
+import { getGuest } from "./database/guests";
 import { Reveal } from "./components/Reveal";
 import { Countdown } from "./components/countDown";
 import { Gallery } from "./components/Gallery";
@@ -94,7 +95,9 @@ function App() {
     setSubmitError(false);
 
     // Revalida justo antes de guardar, por si confirmó en otra pestaña mientras tanto
-    const alreadyExists = await getExistingRSVP(folio);
+    let alreadyExists;
+    try { alreadyExists = await getExistingRSVP(folio); }
+    catch { setSubmitError(true); setSubmitting(false); return; }
     if (alreadyExists) {
       setExistingRSVP(alreadyExists);
       setSubmitting(false);
@@ -118,8 +121,19 @@ function App() {
   };
 
   const folio = getFolio();
-  const guest = guests[folio];
-  const folioInvalido = folio !== "" && !guest;
+  const [guest, setGuest] = useState<Guest | null>(null);
+  const [loadingGuest, setLoadingGuest] = useState(!!folio);
+  const [guestError, setGuestError] = useState(false);
+  const folioInvalido = folio !== "" && !loadingGuest && !guestError && !guest;
+  useEffect(() => {
+    let active = true;
+    if (!folio) return;
+    setLoadingGuest(true);
+    getGuest(folio).then(value => { if (active) setGuest(value); })
+      .catch(() => { if (active) setGuestError(true); })
+      .finally(() => { if (active) setLoadingGuest(false); });
+    return () => { active = false; };
+  }, [folio]);
 
   //const [opened, setOpened] = useState(false);
   const [stage, setStage] = useState<"closed" | "opening" | "open">("closed");
@@ -160,10 +174,11 @@ function App() {
       setCheckingRSVP(false);
       return;
     }
+    setCheckingRSVP(true);
     getExistingRSVP(folio).then((result) => {
       setExistingRSVP(result);
       setCheckingRSVP(false);
-    });
+    }).catch(() => { setGuestError(true); setCheckingRSVP(false); });
   }, [folio, guest]);
 
   return (
@@ -619,8 +634,10 @@ function App() {
                 <p className="eyebrow">Queremos celebrarlo contigo</p>
                 <h2>Confirma tu asistencia</h2>
 
-                {checkingRSVP ? (
+                {loadingGuest || checkingRSVP ? (
                   <p>Cargando...</p>
+                ) : guestError ? (
+                  <p role="alert">No se pudo cargar tu invitación. Revisa tu conexión y vuelve a cargar la página.</p>
                 ) : guest ? (
                   existingRSVP ? (
                     <div className="rsvp-already-confirmed">
@@ -740,7 +757,7 @@ function App() {
                     </h2>
                     <p>
                       {attendance === "yes"
-                        ? `Hemos registrado tu confirmación de asistencia. Pase: ${formatGuestCapacity(guest!.adults, guest!.children)}.`
+                        ? `Hemos registrado tu confirmación de asistencia. Pase: ${formatGuestCapacity(guest!.adults, guest!.children)}. En los próximos días recibirás tu pase digital por mensaje.`
                         : "Sentiremos mucho no compartir este día contigo, pero agradecemos muchísimo que nos lo hagas saber."}
                     </p>
                     <button

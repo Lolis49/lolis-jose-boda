@@ -13,6 +13,7 @@ import { BotanicalSprig } from "./components/BotanicalSprig";
 import { SectionDivider } from "./components/SectionDivide";
 import { OrnamentDivider } from "./components/OrnamentDivider";
 import { PaperDefs, PaperFlowers } from "./components/PaperDefs";
+import { publicAsset } from "./helpers/publicAsset";
 
 function getFolio() {
   return (
@@ -279,7 +280,7 @@ function App() {
 
             <PhotoGallery
               className="hero-couple-photo"
-              src="/img/novios1.jpg"
+              src={publicAsset("/img/novios1.jpg")}
               alt={`${wedding.bride} y ${wedding.groom}`}
               priority
               shape="organic"
@@ -304,13 +305,13 @@ function App() {
                 <div className="photo-placeholder tall">
                   <PhotoGallery
                     className="photo-placeholder tall"
-                    src="/img/novios2.jpg"
+                    src={publicAsset("/img/novios2.jpg")}
                     alt={`${wedding.bride} y ${wedding.groom} compartiendo un momento especial`}
                     priority
                     shape="torn"
                   />
                   {/* <img
-                    src="/img/novios2.jpg"
+                    src={publicAsset("/img/novios2.jpg")}
                     alt={`${wedding.bride} y ${wedding.groom} compartiendo un momento especial`}
                   /> */}
                 </div>
@@ -442,7 +443,7 @@ function App() {
 
             <Reveal>
               <PhotoGallery
-                src="/img/novios7.jpg"
+                src={publicAsset("/img/novios7.jpg")}
                 alt={`${wedding.bride} y ${wedding.groom}`}
                 shape="oval"
               />
@@ -671,7 +672,7 @@ function App() {
                       el enlace correcto de tu invitación.{" "}
                     </p>
                     <div className="folio-help">
-                      <a className="button button-outline" href="/">
+                      <a className="button button-outline" href={import.meta.env.BASE_URL}>
                         Intentar de nuevo
                       </a>
                     </div>

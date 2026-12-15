@@ -53,3 +53,11 @@ npm run build
 ```
 
 El resultado queda en `dist/`.
+
+## 8. Publicar en GitHub Pages
+
+Cada cambio en `main` ejecuta el workflow de GitHub Actions y publica `dist/` en:
+
+`https://lolis49.github.io/lolis-jose-boda/`
+
+El sitio publicado es público e incluye los datos de invitados y folios configurados en `src/data.ts`.

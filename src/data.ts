@@ -1,3 +1,5 @@
+import { publicAsset } from "./helpers/publicAsset";
+
 export type Guest = {
   name: string;
   adults: number;
@@ -19,7 +21,7 @@ export const wedding = {
   brideParents: ["Silviano Espinosa Balleza", "Prudenciana Valdez Collazo"],
   groomParents: ["J. Reyes Diaz Vazquez", "Nora Angelica Negrete Lopez"],
   musicTitle: "Nuestra canción",
-  musicUrl: "/music/cancion-novios.mp3",
+  musicUrl: publicAsset("/music/cancion-novios.mp3"),
   address: "Dirección pendiente",
   mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3723.6697244019183!2d-101.87903992656557!3d21.045897187193326!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be81abe2a78dd%3A0x337829bc803b9a51!2sParroquia%20Del%20Se%C3%B1or%20De%20La%20Piedad!5e0!3m2!1ses-419!2smx!4v1789946201148!5m2!1ses-419!2smx",
   ceremonyMapUrl: "https://maps.app.goo.gl/fzNLACg1qKdeb5kt8",       // el link normal (para "Ver ubicación")
@@ -102,10 +104,10 @@ RKSU6685: { name: "Angie amiga de Lupe", adults: 0, children: 0 },
 LMNP9832: { name: "Fam Garcia Lopez", adults: 2, children: 2 },
 };
 export const galleryPhotos = [
-  { src: "/img/novios9.jpg", alt: "Los novios con pastel" },
-  { src: "/img/novios8.jpg", alt: "Primera cita" },
-  { src: "/img/novios3.jpg", alt: "Viaje juntos" },
-  { src: "/img/novios4.jpg", alt: "Pedida de mano" },
-  { src: "/img/novios5.jpg", alt: "Con la familia" },
-  { src: "/img/novios6.jpg", alt: "Celebrando juntos" },
+  { src: publicAsset("/img/novios9.jpg"), alt: "Los novios con pastel" },
+  { src: publicAsset("/img/novios8.jpg"), alt: "Primera cita" },
+  { src: publicAsset("/img/novios3.jpg"), alt: "Viaje juntos" },
+  { src: publicAsset("/img/novios4.jpg"), alt: "Pedida de mano" },
+  { src: publicAsset("/img/novios5.jpg"), alt: "Con la familia" },
+  { src: publicAsset("/img/novios6.jpg"), alt: "Celebrando juntos" },
 ];

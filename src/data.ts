@@ -32,7 +32,7 @@ export const wedding = {
   receptionMapUrl: "https://maps.app.goo.gl/Twyf7qspPVEyw8116",
   receptionMapEmbedUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3725.3001254167875!2d-101.8976559265679!3d20.980603189434373!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x842be7f79e7fa68b%3A0xbcea562dc1dc409!2sPALAPA%20BOSQUES!5e0!3m2!1ses-419!2smx!4v1792968309462!5m2!1ses-419!2smx", 
   // Sustituye estas direcciones por los enlaces personales de sus mesas de regalo.
-  liverpoolGiftUrl: "https://mesaderegalos.liverpool.com.mx/",
+  liverpoolGiftUrl: "https://mesaderegalos.liverpool.com.mx/milistaderegalos/60095817",
   amazonGiftUrl: "https://www.amazon.com.mx/wedding/share/boda_LyJ",
   dressCode: "Casual elegante",
   colors: {

@@ -179,6 +179,10 @@ a { color: inherit; }
 .modal h2 { font-size:3.5rem; margin:0 0 10px; }
 .modal-close { position:absolute; right:15px; top:12px; border:0; background:none; font-size:1.8rem; cursor:pointer; color:var(--muted); }
 .rsvp-actions { display:flex; justify-content:center; gap:12px; flex-wrap:wrap; margin-top:28px; }
+.rsvp-counts { display:flex; justify-content:center; gap:18px; margin:24px auto 0; }
+.rsvp-counts label { display:grid; gap:7px; min-width:130px; color:var(--plum); font-size:.9rem; }
+.rsvp-counts select { width:100%; padding:10px 12px; border:1px solid var(--lavender); border-radius:6px; background:var(--white); color:var(--plum); font:inherit; }
+.rsvp-counts small { color:var(--muted); font-size:.72rem; }
 
 footer { text-align:center; padding:80px 20px; background:var(--plum); color:white; }
 footer .monogram span { color:var(--dusty-rose); }
@@ -243,6 +247,8 @@ footer small { letter-spacing:.2em; font-size:.6rem; }
   .rsvp-card h2, .modal h2 { font-size: 2.65rem; }
   .rsvp-actions { align-items: stretch; flex-direction: column; }
   .rsvp-actions .button { width: 100%; }
+  .rsvp-counts { gap:12px; }
+  .rsvp-counts label { min-width:0; flex:1; }
 }
 
 /* Editorial botanical refinement */

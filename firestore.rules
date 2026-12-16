@@ -7,8 +7,8 @@ service cloud.firestore {
     function validGuestResponse(folio) {
       let guest = get(/databases/$(database)/documents/guests/$(folio)).data;
       return request.resource.data.guestName == guest.name &&
-        request.resource.data.adults == guest.adults &&
-        request.resource.data.children == guest.children;
+        request.resource.data.adults <= guest.adults &&
+        request.resource.data.children <= guest.children;
     }
     match /admins/{uid} {
       allow get: if request.auth != null && request.auth.uid == uid;

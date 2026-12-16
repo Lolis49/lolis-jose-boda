@@ -362,13 +362,13 @@ export function AdminRSVP() {
               >
                 Actualizar
               </button>
-              <button
+              {/* <button
                 className="button button-outline"
                 onClick={migrate}
                 disabled={busy}
               >
                 Adaptar respuestas anteriores
-              </button>
+              </button> */}
             </div>
             {busy && <p role="status">Procesando…</p>}
             {!busy && !error && !rows.length && <p>Aún no hay respuestas.</p>}

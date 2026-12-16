@@ -88,6 +88,8 @@ function App() {
   const [existingRSVP, setExistingRSVP] =
     useState<Awaited<ReturnType<typeof getExistingRSVP>>>(null);
   const [checkingRSVP, setCheckingRSVP] = useState(true);
+  const [selectedAdults, setSelectedAdults] = useState(0);
+  const [selectedChildren, setSelectedChildren] = useState(0);
 
   const handleAttendance = async (value: "yes" | "no") => {
     if (!guest) return;
@@ -108,8 +110,8 @@ function App() {
       folio,
       guestName: guest.name,
       attendance: value,
-      adults: guest.adults,
-      children: guest.children,
+      adults: value === "yes" ? selectedAdults : 0,
+      children: value === "yes" ? selectedChildren : 0,
     });
 
     setSubmitting(false);
@@ -129,7 +131,14 @@ function App() {
     let active = true;
     if (!folio) return;
     setLoadingGuest(true);
-    getGuest(folio).then(value => { if (active) setGuest(value); })
+    getGuest(folio).then(value => {
+      if (!active) return;
+      setGuest(value);
+      if (value) {
+        setSelectedAdults(value.adults);
+        setSelectedChildren(value.children);
+      }
+    })
       .catch(() => { if (active) setGuestError(true); })
       .finally(() => { if (active) setLoadingGuest(false); });
     return () => { active = false; };
@@ -724,11 +733,39 @@ function App() {
                     <p className="eyebrow">RSVP · {folio}</p>
                     <h2>¿Nos acompañas?</h2>
                     <p>{guest?.name}</p>
+                    <div className="rsvp-counts">
+                      <label>
+                        Adultos
+                        <select
+                          value={selectedAdults}
+                          onChange={event => setSelectedAdults(Number(event.target.value))}
+                        >
+                          {Array.from({ length: (guest?.adults ?? 0) + 1 }, (_, count) => (
+                            <option key={count} value={count}>{count}</option>
+                          ))}
+                        </select>
+                        <small>Máximo {guest?.adults ?? 0} {guest?.adults === 1 ? "adulto" : "adultos"}</small>
+                      </label>
+                      {(guest?.children ?? 0) > 0 && (
+                        <label>
+                          Menores
+                          <select
+                            value={selectedChildren}
+                            onChange={event => setSelectedChildren(Number(event.target.value))}
+                          >
+                            {Array.from({ length: (guest?.children ?? 0) + 1 }, (_, count) => (
+                              <option key={count} value={count}>{count}</option>
+                            ))}
+                          </select>
+                          <small>Máximo {guest?.children} {guest?.children === 1 ? "menor" : "menores"}</small>
+                        </label>
+                      )}
+                    </div>
                     <div className="rsvp-actions">
                       <button
                         className="button"
                         onClick={() => handleAttendance("yes")}
-                        disabled={submitting}
+                        disabled={submitting || selectedAdults + selectedChildren === 0}
                       >
                         {submitting ? "Guardando..." : "Sí, ahí estaremos"}
                       </button>
@@ -757,7 +794,7 @@ function App() {
                     </h2>
                     <p>
                       {attendance === "yes"
-                        ? `Hemos registrado tu confirmación de asistencia. Pase: ${formatGuestCapacity(guest!.adults, guest!.children)}. En los próximos días recibirás tu pase digital por mensaje.`
+                        ? `Hemos registrado tu confirmación de asistencia. Pase: ${formatGuestCapacity(selectedAdults, selectedChildren)}. En los próximos días recibirás tu pase digital por mensaje.`
                         : "Sentiremos mucho no compartir este día contigo, pero agradecemos muchísimo que nos lo hagas saber."}
                     </p>
                     <button
